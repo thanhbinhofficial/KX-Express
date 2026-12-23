@@ -1,0 +1,6 @@
+{
+  "name": "KX EXPRESS – Delivery Management System",
+  "description": "China Shipment Receiving to Cambodia management system for KX Express – Krong AreyKsat Branch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

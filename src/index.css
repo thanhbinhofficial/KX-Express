@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-khmer-body: 'Khmer OS Battambang', 'Battambang', 'Noto Sans Khmer', Arial, sans-serif;
+    --font-khmer-title: 'Khmer OS Muol Light', 'Moul', 'Khmer OS Battambang', 'Battambang', Arial, sans-serif;
+    --font-vi-body: Arial, 'Times New Roman', 'Khmer OS Battambang', 'Battambang', sans-serif;
+    --font-vi-title: Arial, 'Times New Roman', 'Khmer OS Muol Light', 'Moul', sans-serif;
+    --font-en-body: Arial, 'Times New Roman', 'Khmer OS Battambang', 'Battambang', sans-serif;
+  }
+
+  /* Default & Khmer mode: Khmer OS Battambang for body, Khmer OS Muol Light for headings */
+  html[lang="km"] body,
+  body {
+    font-family: var(--font-khmer-body);
+    line-height: 1.68;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[lang="km"] h1,
+  html[lang="km"] h2,
+  html[lang="km"] h3,
+  html[lang="km"] .font-khmer-title,
+  html[lang="km"] .font-khmer-heading {
+    font-family: var(--font-khmer-title);
+    font-weight: 400 !important;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+  }
+
+  /* Vietnamese mode: Arial / Times New Roman with crisp Vietnamese diacritics and Khmer fallback */
+  html[lang="vi"] body {
+    font-family: var(--font-vi-body);
+    line-height: 1.55;
+  }
+
+  html[lang="vi"] h1,
+  html[lang="vi"] h2,
+  html[lang="vi"] h3,
+  html[lang="vi"] .font-khmer-title {
+    font-family: var(--font-vi-title);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* English mode: Clean Arial with seamless Khmer fallback for customer names */
+  html[lang="en"] body {
+    font-family: var(--font-en-body);
+    line-height: 1.52;
+  }
+
+  html[lang="en"] h1,
+  html[lang="en"] h2,
+  html[lang="en"] h3,
+  html[lang="en"] .font-khmer-title {
+    font-family: var(--font-en-body);
+    font-weight: 700;
+    line-height: 1.38;
+  }
+
+  /* Explicit Khmer utility classes for bilingual headers regardless of active UI language */
+  .font-khmer-body {
+    font-family: var(--font-khmer-body);
+    line-height: 1.65;
+  }
+
+  .font-khmer-heading {
+    font-family: var(--font-khmer-title);
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  .font-vi-serif {
+    font-family: 'Times New Roman', Arial, var(--font-khmer-body);
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', Arial, 'Khmer OS Battambang', 'Battambang', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+
+  .print-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+    font-size: 9pt !important;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 4px 5px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .print-table thead {
+    display: table-header-group;
+  }
+
+  .print-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

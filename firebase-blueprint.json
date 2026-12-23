@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered staff/member account and role assignment for KX Express",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 150 },
+        "role": { "type": "string", "enum": ["Admin", "Manager", "Staff", "Viewer"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "RoleInvite": {
+      "title": "RoleInvite",
+      "description": "Admin-assigned role pre-authorization keyed by normalized email",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["Admin", "Manager", "Staff", "Viewer"] },
+        "invitedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "invitedBy", "createdAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer profile for China-to-Cambodia shipments",
+      "type": "object",
+      "properties": {
+        "customerCode": { "type": "string", "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "phoneNumber": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerCode", "fullName", "phoneNumber", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Shipment order received from China to Krong AreyKsat Branch",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "no": { "type": "number" },
+        "date": { "type": "string", "maxLength": 30 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "phoneNumber": { "type": "string", "maxLength": 60 },
+        "trackingNumber": { "type": "string", "maxLength": 120 },
+        "amountUsd": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "pricePerKg": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Arrived", "Ready for Pickup", "Delivered", "Returned", "Cancelled"]
+        },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "warehouseNote": { "type": "string", "maxLength": 500 },
+        "returnReason": { "type": "string", "maxLength": 500 },
+        "isClosed": { "type": "boolean" },
+        "closedAt": { "type": "string", "format": "date-time", "maxLength": 40 },
+        "closedBy": { "type": "string", "maxLength": 150 },
+        "paymentToCompany": { "type": "string", "maxLength": 300 },
+        "paymentToCompanyAmount": { "type": "number" },
+        "importBatchId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderCode",
+        "no",
+        "date",
+        "customerId",
+        "customerName",
+        "phoneNumber",
+        "trackingNumber",
+        "amountUsd",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerPayment": {
+      "title": "CustomerPayment",
+      "description": "Payment received from a customer against an order",
+      "type": "object",
+      "properties": {
+        "paymentCode": { "type": "string", "maxLength": 40 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 200 },
+        "paymentDate": { "type": "string", "maxLength": 30 },
+        "amountUsd": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["ABA", "Cash", "Bank Transfer", "Other"] },
+        "transactionRef": { "type": "string", "maxLength": 150 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "paymentCode",
+        "orderId",
+        "orderCode",
+        "customerId",
+        "customerName",
+        "paymentDate",
+        "amountUsd",
+        "paymentMethod",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "CompanyPayment": {
+      "title": "CompanyPayment",
+      "description": "Settlement payment made to the shipping company",
+      "type": "object",
+      "properties": {
+        "paymentCode": { "type": "string", "maxLength": 40 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "customerName": { "type": "string", "maxLength": 200 },
+        "paymentDate": { "type": "string", "maxLength": 30 },
+        "amountUsd": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["ABA", "Cash", "Bank Transfer", "Other"] },
+        "transactionRef": { "type": "string", "maxLength": 150 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "paymentCode",
+        "orderId",
+        "orderCode",
+        "customerName",
+        "paymentDate",
+        "amountUsd",
+        "paymentMethod",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "ImportBatch": {
+      "title": "ImportBatch",
+      "description": "Audit summary of a confirmed historical PDF import batch",
+      "type": "object",
+      "properties": {
+        "fileName": { "type": "string", "maxLength": 300 },
+        "totalRowsRead": { "type": "number" },
+        "importedCount": { "type": "number" },
+        "duplicateCount": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "totalAmountUsd": { "type": "number" },
+        "confirmedBy": { "type": "string", "maxLength": 128 },
+        "confirmedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fileName",
+        "totalRowsRead",
+        "importedCount",
+        "duplicateCount",
+        "reviewCount",
+        "totalAmountUsd",
+        "confirmedBy",
+        "confirmedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable activity and edit history record",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "maxLength": 60 },
+        "entityType": { "type": "string", "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "actorName": { "type": "string", "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "entityType", "entityId", "summary", "actorUid", "actorEmail", "actorName", "createdAt"]
+    },
+    "BranchSettings": {
+      "title": "BranchSettings",
+      "description": "Branch configuration and sequence metadata",
+      "type": "object",
+      "properties": {
+        "branchName": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "nextOrderNo": { "type": "number" },
+        "defaultPricePerKg": { "type": "number" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["branchName", "subtitle", "currency", "nextOrderNo", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and RBAC role assignments"
+    },
+    "/roleInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/RoleInvite" },
+      "description": "Pre-authorized user role invitations by email"
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer directory for Krong AreyKsat branch"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Shipment orders received from China to Cambodia"
+    },
+    "/customerPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/CustomerPayment" },
+      "description": "Customer payments recorded independently of delivery status"
+    },
+    "/companyPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/CompanyPayment" },
+      "description": "Settlement payments to shipping company"
+    },
+    "/importBatches/{batchId}": {
+      "schema": { "$ref": "#/entities/ImportBatch" },
+      "description": "Confirmed historical PDF import batches"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit log of edits, imports, and payments"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BranchSettings" },
+      "description": "Branch operational settings"
+    }
+  }
+}
